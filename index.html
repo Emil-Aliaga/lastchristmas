@@ -25,8 +25,8 @@ const AUDIO = 'lastchristmas.mp3';
 const CARPETA_MEMES = 'gatos%20navidad/';
 const LRC = CARPETA_MEMES + 'lastchristmas.lrc';
 // Lista de archivos verificada: mismo orden y mismos nombres en cualquier dispositivo.
-const ARCHIVOS_MEMES = ["gato1.jpg","gato2.png","gato3.png","gato4.png","gato5.png","gato6.png","gato7.png","gato8.png","gato9.png","gato10.png","gato11.png","gato12.png","gato13.png","gato14.png","gato15.png","gato16.png","gato17.png","gato18.png","gato19.png","gato20.png","gato21.png","gato22.png","gato23.png","gato43.png","gato25.png","gato26.png","gato27.png","gato28.png","gato29.png","gato30.png","gato31.png","gato32.png","gato33.png","gato34.png","gato35.png","gato36.png","gato37.png","gato38.png","gato39.png","gato40.png","gato41.png","gato42.png","gato24.png"];
-const FOTO_FINAL = CARPETA_MEMES + 'gato44.webp';
+const ARCHIVOS_MEMES = ["gato1.jpg","gato2.png","gato3.png","gato4.png","gato5.png","gato6.png","gato7.png","gato8.png","gato9.png","gato10.png","gato11.png","gato12.png","gato13.png","gato14.png","gato15.png","gato16.png","gato17.png","gato18.png","gato19.png","gato20.png","gato21.png","gato22.png","gato23.png","gato24.webp","gato25.png","gato26.png","gato27.png","gato28.png","gato29.png","gato30.png","gato31.png","gato32.png","gato33.png","gato34.png","gato35.png","gato36.png","gato37.png","gato38.png","gato39.png","gato40.png","gato41.png","gato42.png","gato43.webp"];
+const FOTO_FINAL = CARPETA_MEMES + 'gato43.webp';
 const $ = id => document.getElementById(id);
 const audio=$('audio'), photo=$('photo'), lyric=$('lyric'), play=$('play'), pause=$('pause'), restart=$('restart');
 const seek=$('seek'), elapsed=$('elapsed'), duration=$('duration');
@@ -51,7 +51,7 @@ function parseLrc(s){
 function loadImage(src){return new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(src);i.onerror=()=>resolve(null);i.src=src;});}
 function configure(source,text,images){
   const parsed=parseLrc(text);if(!parsed.length)throw Error('El LRC no contiene marcas de tiempo.');if(!images.length)throw Error('No se encontraron imágenes válidas.');
-  // La nueva foto cierra la canción después de la última frase completa.
+  // Mantener la última foto durante el cierre de la canción.
   let ultimaFrase=-1;
   for(let i=0;i<parsed.length;i++)if(real(parsed[i].text))ultimaFrase=i;
   cierreDesde=ultimaFrase>=0?(parsed[ultimaFrase+1]?.time??Infinity):Infinity;
